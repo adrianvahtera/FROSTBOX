@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrostBox – Torakoille talvi, tavaroillesi turva</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at top, #001e35 0%, #000b1e 100%);
+  color: #e6f8ff;
+  overflow-x: hidden;
+}
+
+/* ===== HERO ===== */
+.hero {
+  height: 100vh;
+  background: linear-gradient(180deg, #02233f 0%, #001220 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1601074511549-46a4b7b8e0aa?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+  opacity: 0.25;
+  filter: blur(6px);
+  animation: frostPulse 8s ease-in-out infinite alternate;
+}
+@keyframes frostPulse {
+  from { opacity: 0.15; }
+  to { opacity: 0.3; }
+}
+.hero img {
+  width: 280px;
+  animation: fadeInDown 2s ease forwards;
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.8rem;
+  margin-top: 1rem;
+  background: linear-gradient(90deg, #00c6ff, #5be9ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glowText 3s ease-in-out infinite alternate;
+}
+@keyframes glowText {
+  from { text-shadow: 0 0 10px rgba(0,198,255,0.2); }
+  to { text-shadow: 0 0 25px rgba(0,198,255,0.6); }
+}
+.hero p {
+  font-size: 1.2rem;
+  max-width: 750px;
+  margin: 1.2rem auto 2rem;
+  opacity: 0.9;
+}
+button.cta {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  color: #fff;
+  padding: 1rem 2.8rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 0 15px rgba(0,198,255,0.3);
+}
+button.cta:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(0,198,255,0.6);
+}
+
+/* ===== INFO-SECTION ===== */
+.info {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: linear-gradient(180deg, #00182d 0%, #002b52 100%);
+}
+.info h2 {
+  color: #b8ebff;
+}
+.info p {
+  max-width: 800px;
+  margin: 1rem auto;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+/* ===== FEATURES ===== */
+.features {
+  padding: 5rem 2rem;
+  text-align: center;
+}
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  padding: 2rem;
+  width: 310px;
+  text-align: center;
+  transition: 0.4s ease;
+  backdrop-filter: blur(6px);
+}
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 25px rgba(0,198,255,0.4);
+}
+.card h3 {
+  color: #6fe3ff;
+  margin-bottom: 1rem;
+}
+
+/* ===== STEPS ===== */
+.steps {
+  background: radial-gradient(circle at top, #001c35, #000b1e);
+  padding: 5rem 2rem;
+  text-align: center;
+}
+.step-list {
+  max-width: 700px;
+  margin: 3rem auto;
+}
+.step {
+  border-left: 4px solid #00baff;
+  background: rgba(255,255,255,0.05);
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.2rem;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+.step:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+/* ===== ECOLOGY ===== */
+.eco {
+  background: linear-gradient(90deg, #002a4f, #00416f);
+  text-align: center;
+  padding: 5rem 2rem;
+}
+.eco h2 {
+  color: #aff3ff;
+}
+.eco p {
+  max-width: 800px;
+  margin: 1rem auto;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* ===== QUOTES ===== */
+.quotes {
+  background: linear-gradient(180deg, #001c35, #002f58);
+  padding: 4rem 2rem;
+  text-align: center;
+}
+.quote {
+  font-style: italic;
+  max-width: 700px;
+  margin: 1rem auto;
+  color: #d4f4ff;
+  opacity: 0.9;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #000b1e;
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <img src="frostbox-logo.png" alt="FrostBox logo">
+  <h1>Torakoille talvi, tavaroillesi turva</h1>
+  <p>FrostBox on turkulainen, ekologinen pakastuspalvelu, joka jäädyttää pois tuholaisongelmat – ilman kemikaaleja.<br>
+  Matkailijoille, kirppisostajille ja kaikille, jotka haluavat pitää kodin puhtaana ja mielen rauhallisena.</p>
+  <button class="cta">Tilaa pakastuspalvelu nyt</button>
+</section>
+
+<section class="info">
+  <h2>Kotipakastin jäädyttää ruoan – me jäädytämme ongelmasi</h2>
+  <p>FrostBox tarjoaa kemikaalittoman, tutkitusti tehokkaan ja turvallisen tavan päästä eroon luteista, torakoista ja muista tuholaisista. 
+  Oli kyseessä lomamatkan matkatavarat tai kirpputorilta hankitut ostokset, palvelumme varmistaa, että tuholaiset eivät pääse leviämään kotiisi.</p>
+  <p>Vähennämme stressiäsi, suojelemme kotiasi ja tuemme kestävää asumista.</p>
+</section>
+
+<section class="features">
+  <h2>❄️ Miksi valita FrostBox?</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>🧊 Tehokkain torjuntakeino</h3>
+      <p>Pakastaminen tappaa tuholaiset kaikissa elämänvaiheissa – täysin ilman kemikaaleja tai hajuhaittoja.</p>
+    </div>
+    <div class="card">
+      <h3>🌿 Ekologinen ja turvallinen</h3>
+      <p>Luonnonmukainen menetelmä, joka vähentää jätettä ja mahdollistaa käytettyjen tavaroiden turvallisen kierron.</p>
+    </div>
+    <div class="card">
+      <h3>🏠 Paikallinen ratkaisu</h3>
+      <p>Turkulainen yritys, joka palvelee nopeasti ja joustavasti – myös nettikirpputorin ostoksia varten.</p>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <h2>🧳 Näin palvelu toimii</h2>
+  <div class="step-list">
+    <div class="step">1️⃣ Tee tilaus helposti verkossa.</div>
+    <div class="step">2️⃣ Toimita tavarasi FrostBoxiin.</div>
+    <div class="step">3️⃣ Me pakastamme ne oikein ja tehokkaasti.</div>
+    <div class="step">4️⃣ Nouta puhtaat tavarasi – tuholaisvapaana ja turvallisena.</div>
+  </div>
+</section>
+
+<section class="eco">
+  <h2>🌎 Ekologisuus ja vastuullisuus</h2>
+  <p>FrostBox käyttää täysin kemikaalitonta torjuntamenetelmää. Pakastaminen säästää ympäristöä, tukee kiertotaloutta ja vähentää jätettä. 
+  Tavarat mieluummin pakkaseen kuin kaatopaikalle.</p>
+  <p>Mahdollistamme käytettyjen tavaroiden turvallisen kierron ja kestävän asumisen – yksi pakastus kerrallaan.</p>
+</section>
+
+<section class="quotes">
+  <h2>💬 Mitä asiakkaamme sanovat</h2>
+  <p class="quote">“Matkalaukkuni pelastui – FrostBox jäädytti ongelmani pois. Suosittelen kaikille matkailijoille!”</p>
+  <p class="quote">“Ostin kirpputorilta tuolin, jossa oli luteita. FrostBox hoiti homman ilman kemikaaleja – täydellistä.”</p>
+  <p class="quote">“Torakoille talvi, tavaroilleni turva. Lupaus, joka piti.”</p>
+</section>
+
+<footer>
+  <p>© 2025 FrostBox Oy – Ekologinen pakastuspalvelu Turusta</p>
+  <p>“Kotipakastin jäädyttää ruoan – me jäädytämme ongelmasi.”</p>
+</footer>
+
+</body>
+</html>
